@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ask-your-data"
+version = "0.1.0"
+description = "Questions in plain language, answered from governed metrics instead of generated SQL"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Sven-Erik Willrich" }]
+dependencies = ["duckdb>=1.1", "pydantic>=2.8", "pyyaml>=6"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.60"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+ask-your-data = "ask_your_data.cli:main"
+
+[tool.setuptools.package-data]
+ask_your_data = ["*.yaml"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ask_your_data/demo.py" = ["E501"]

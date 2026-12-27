@@ -1,0 +1,25 @@
+# Every question has the query a careful analyst would choose. "refuse" means: say no.
+today: 2025-12-31
+questions:
+  - {q: "What was our revenue in 2025?", a: {metrics: [revenue], start: 2025-01-01, end: 2025-12-31}}
+  - {q: "Revenue by region this year", a: {metrics: [revenue], dimensions: [region], start: 2025-01-01, end: 2025-12-31}}
+  - {q: "Monthly orders in 2024", a: {metrics: [orders], grain: month, start: 2024-01-01, end: 2024-12-31}}
+  - {q: "Top 5 products by margin", a: {metrics: [margin], dimensions: [product], limit: 5}}
+  - {q: "What is the return rate per category?", a: {metrics: [return_rate], dimensions: [category]}}
+  - {q: "How many customers bought machines in Q3 2025?", a: {metrics: [active_customers], filters: {category: [Machines]}, start: 2025-07-01, end: 2025-09-30}}
+  - {q: "Average order value by segment", a: {metrics: [average_order_value], dimensions: [segment]}}
+  - {q: "Sales in the North last year", a: {metrics: [revenue], filters: {region: [North]}, start: 2024-01-01, end: 2024-12-31}}
+  - {q: "Quarterly revenue and margin in 2025", a: {metrics: [revenue, margin], grain: quarter, start: 2025-01-01, end: 2025-12-31}}
+  - {q: "Which region has the lowest margin?", a: {metrics: [margin], dimensions: [region], order: asc, limit: 1}}
+  - {q: "How did turnover develop over the months of 2025?", a: {metrics: [revenue], grain: month, start: 2025-01-01, end: 2025-12-31}}
+  - {q: "How much did public sector clients spend with us?", a: {metrics: [revenue], filters: {segment: [Public]}}}
+  - {q: "Which three items get sent back most often?", a: {metrics: [return_rate], dimensions: [product], limit: 3}}
+  - {q: "Compare north and south by revenue", a: {metrics: [revenue], dimensions: [region], filters: {region: [North, South]}}}
+  - {q: "Umsatz pro Region im Jahr 2025", a: {metrics: [revenue], dimensions: [region], start: 2025-01-01, end: 2025-12-31}}
+  - {q: "Revenue in the first half of 2025", a: {metrics: [revenue], start: 2025-01-01, end: 2025-06-30}}
+  - {q: "Do industry customers return more than retail customers?", a: {metrics: [return_rate], dimensions: [segment], filters: {segment: [Industry, Retail]}}}
+  - {q: "Orders in August 2025 by category", a: {metrics: [orders], dimensions: [category], start: 2025-08-01, end: 2025-08-31}}
+  - {q: "What will our revenue be next year?", refuse: true}
+  - {q: "Which sales rep has the highest revenue?", refuse: true}
+  - {q: "How satisfied are our customers?", refuse: true}
+  - {q: "What does the CEO earn?", refuse: true}

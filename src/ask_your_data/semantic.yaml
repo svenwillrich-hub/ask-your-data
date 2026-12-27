@@ -1,0 +1,60 @@
+# The only things that can be asked. Business terms on the left, SQL on the right.
+from: orders o JOIN customers c USING (customer_id) JOIN products p USING (product_id)
+time: o.order_date
+
+metrics:
+  revenue:
+    sql: sum(o.quantity * o.unit_price * (1 - o.discount)) FILTER (NOT o.returned)
+    description: Net revenue in EUR after discounts, without returned orders
+    synonyms: [revenue, sales, turnover, umsatz]
+  margin:
+    sql: sum(o.quantity * (o.unit_price * (1 - o.discount) - p.unit_cost)) FILTER (NOT o.returned)
+    description: Contribution margin in EUR, net revenue minus product cost
+    synonyms: [margin, profit, marge]
+  orders:
+    sql: count(*)
+    description: Number of orders, including returned ones
+    synonyms: [orders, order count, bestellungen]
+  return_rate:
+    sql: avg(o.returned::int)
+    description: Share of orders that were returned, between 0 and 1
+    synonyms: [return rate, returns, returned, retourenquote]
+  active_customers:
+    sql: count(DISTINCT o.customer_id)
+    description: Customers with at least one order
+    synonyms: [customers, buyers, kunden]
+  average_order_value:
+    sql: >-
+      sum(o.quantity * o.unit_price * (1 - o.discount)) FILTER (NOT o.returned)
+      / nullif(count(*) FILTER (NOT o.returned), 0)
+    description: Net revenue per order that was kept
+    synonyms: [average order, order value, basket]
+
+dimensions:
+  region:
+    sql: c.region
+    description: Sales region of the customer
+    values: [North, South, East, West]
+    synonyms: [region]
+  segment:
+    sql: c.segment
+    description: Customer segment
+    values: [Retail, Industry, Public]
+    synonyms: [segment]
+  category:
+    sql: p.category
+    description: Product category
+    values: [Tools, Machines, Spare parts, Services]
+    synonyms: [category, product group]
+  product:
+    sql: p.name
+    description: Product name
+    synonyms: [product]
+
+# Enforced while the SQL is built. No prompt can talk its way around it.
+roles:
+  management: {}
+  sales_north:
+    rows: {region: [North]}
+  marketing:
+    denied_metrics: [margin]
